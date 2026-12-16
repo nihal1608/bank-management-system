@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Profile — Bank Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/dashboard}">🏦 <span>BankSystem</span></a>
+    <div class="navbar-actions">
+        <a th:href="@{/dashboard}" class="nav-link">← Dashboard</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container" style="max-width:800px;">
+    <div style="margin:2rem 0 1.5rem;">
+        <div class="page-title">👤 My Profile</div>
+        <div class="page-subtitle">Your account and personal details</div>
+    </div>
+
+    <!-- Account Summary -->
+    <div class="balance-card" style="margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <div class="balance-label">Account Holder</div>
+                <div style="font-size:1.6rem; font-weight:700; color:#fff;" th:text="${s1 != null ? s1.name : 'N/A'}">Name</div>
+                <div class="card-number" th:text="${cardNumber}">Card Number</div>
+            </div>
+            <div style="text-align:right;">
+                <div class="balance-label">Current Balance</div>
+                <div class="balance-amount" style="font-size:2rem;"><span>₹</span><span th:text="${balance}">0</span></div>
+                <div class="balance-label" th:text="${s3 != null ? s3.accounttype : ''}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Details -->
+    <div class="card" style="margin-bottom:1.5rem;" th:if="${s1 != null}">
+        <div style="font-size:1rem; font-weight:700; color:var(--accent); margin-bottom:1.2rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border);">
+            📋 Personal Information
+        </div>
+        <div class="profile-grid">
+            <div class="profile-item"><div class="profile-label">Full Name</div><div class="profile-value" th:text="${s1.name}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Father's Name</div><div class="profile-value" th:text="${s1.fname}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Date of Birth</div><div class="profile-value" th:text="${s1.dob}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Gender</div><div class="profile-value" th:text="${s1.gender}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Email</div><div class="profile-value" th:text="${s1.email}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Marital Status</div><div class="profile-value" th:text="${s1.marital}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Address</div><div class="profile-value" th:text="${s1.address}">-</div></div>
+            <div class="profile-item"><div class="profile-label">City</div><div class="profile-value" th:text="${s1.city}">-</div></div>
+            <div class="profile-item"><div class="profile-label">State</div><div class="profile-value" th:text="${s1.state}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Pin Code</div><div class="profile-value" th:text="${s1.pincode}">-</div></div>
+        </div>
+    </div>
+
+    <!-- Additional Details -->
+    <div class="card" style="margin-bottom:1.5rem;" th:if="${s2 != null}">
+        <div style="font-size:1rem; font-weight:700; color:var(--accent); margin-bottom:1.2rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border);">
+            📄 Additional Details
+        </div>
+        <div class="profile-grid">
+            <div class="profile-item"><div class="profile-label">Religion</div><div class="profile-value" th:text="${s2.religion}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Category</div><div class="profile-value" th:text="${s2.category}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Income</div><div class="profile-value" th:text="${s2.income}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Education</div><div class="profile-value" th:text="${s2.education}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Occupation</div><div class="profile-value" th:text="${s2.occupation}">-</div></div>
+            <div class="profile-item"><div class="profile-label">PAN Number</div><div class="profile-value" th:text="${s2.pan}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Aadhar</div><div class="profile-value" th:text="${s2.aadhar}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Senior Citizen</div><div class="profile-value" th:text="${s2.scitizen}">-</div></div>
+        </div>
+    </div>
+
+    <!-- Account Details -->
+    <div class="card" style="margin-bottom:1.5rem;" th:if="${s3 != null}">
+        <div style="font-size:1rem; font-weight:700; color:var(--accent); margin-bottom:1.2rem; padding-bottom:0.5rem; border-bottom:1px solid var(--border);">
+            🏦 Account Details
+        </div>
+        <div class="profile-grid">
+            <div class="profile-item"><div class="profile-label">Account Type</div><div class="profile-value" th:text="${s3.accounttype}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Card Number</div><div class="profile-value" th:text="${cardNumber}">-</div></div>
+            <div class="profile-item"><div class="profile-label">Services</div><div class="profile-value" th:text="${s3.facility}">-</div></div>
+        </div>
+    </div>
+
+    <a th:href="@{/dashboard}" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+</body>
+</html>

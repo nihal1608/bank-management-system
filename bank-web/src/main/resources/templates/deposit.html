@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Deposit — Bank Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/dashboard}">🏦 <span>BankSystem</span></a>
+    <div class="navbar-actions">
+        <a th:href="@{/dashboard}" class="nav-link">← Back</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+<div class="center-wrap">
+    <div class="card card-sm">
+        <div style="font-size:2.5rem; text-align:center; margin-bottom:0.5rem;">💰</div>
+        <div class="page-title" style="text-align:center;">Deposit Money</div>
+        <div class="page-subtitle" style="text-align:center;">Enter the amount you want to deposit</div>
+
+        <form method="post" th:action="@{/deposit}">
+            <div class="form-group">
+                <label class="form-label">Amount (₹)</label>
+                <input type="number" name="amount" class="form-control"
+                       placeholder="Enter amount" min="1" required/>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-success btn-full">Deposit</button>
+                <a th:href="@{/dashboard}" class="btn btn-secondary btn-full">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

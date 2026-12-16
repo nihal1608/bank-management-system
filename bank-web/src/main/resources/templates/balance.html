@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Balance — Bank Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/dashboard}">🏦 <span>BankSystem</span></a>
+    <div class="navbar-actions">
+        <a th:href="@{/dashboard}" class="nav-link">← Back</a>
+        <a th:href="@{/logout}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+<div class="center-wrap">
+    <div class="card card-sm" style="text-align:center;">
+        <div style="font-size:3rem; margin-bottom:1rem;">💳</div>
+        <div class="page-title" style="text-align:center;">Balance Enquiry</div>
+        <div class="page-subtitle" style="text-align:center;">Your current account balance</div>
+        <div style="margin: 2rem 0; padding: 2rem; background: rgba(33,150,243,0.08); border-radius: 12px; border: 1px solid rgba(33,150,243,0.2);">
+            <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.5rem;">Available Balance</div>
+            <div style="font-size:3rem; font-weight:800; color:#fff;">
+                <span style="color:var(--accent2); font-size:1.8rem;">₹</span>
+                <span th:text="${balance}">0</span>
+            </div>
+        </div>
+        <a th:href="@{/dashboard}" class="btn btn-primary btn-full">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

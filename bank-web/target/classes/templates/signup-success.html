@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Account Created — Bank Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/login}">🏦 <span>BankSystem</span></a>
+</nav>
+<div class="center-wrap">
+    <div class="card card-md" style="text-align:center;">
+        <div class="success-icon">🎉</div>
+        <div class="page-title" style="text-align:center;">Account Created!</div>
+        <div class="page-subtitle" style="text-align:center;">
+            Your bank account has been successfully created. Save your credentials below.
+        </div>
+
+        <div class="alert alert-info" style="text-align:left; margin-top:1rem;">
+            ⚠️ Please save your Card Number and PIN now. You will need them to login.
+        </div>
+
+        <div class="cred-box">
+            <div class="label">Card Number</div>
+            <div class="value" th:text="${cardNumber}">XXXXXXXXXXXXXXXX</div>
+        </div>
+
+        <div class="cred-box">
+            <div class="label">PIN</div>
+            <div class="value" th:text="${generatedPin}">XXXX</div>
+        </div>
+
+        <a th:href="@{/login}" class="btn btn-primary btn-full" style="margin-top:1.5rem;">
+            Go to Login →
+        </a>
+    </div>
+</div>
+</body>
+</html>

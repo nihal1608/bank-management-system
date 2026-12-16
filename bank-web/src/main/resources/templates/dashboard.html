@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard — Bank Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+    <a class="navbar-brand" th:href="@{/dashboard}">🏦 <span>BankSystem</span></a>
+    <div class="navbar-actions">
+        <a th:href="@{/profile}"  class="nav-link">👤 Profile</a>
+        <a th:href="@{/admin}"    class="nav-link">🛡 Admin</a>
+        <a th:href="@{/logout}"   class="btn-logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}"   class="alert alert-error"   th:text="${error}"></div>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-amount"><span>₹</span> <span th:text="${balance}">0</span></div>
+        <div class="card-number" th:text="${maskedCard}">XXXX-XXXX-XXXX-XXXX</div>
+    </div>
+
+    <!-- Menu -->
+    <div style="margin-bottom:1rem; color:var(--muted); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em;">
+        Select Transaction
+    </div>
+    <div class="menu-grid">
+        <a th:href="@{/deposit}"          class="menu-item">
+            <span class="menu-icon">💰</span>
+            <div class="menu-label">Deposit</div>
+        </a>
+        <a th:href="@{/withdraw}"         class="menu-item">
+            <span class="menu-icon">💸</span>
+            <div class="menu-label">Cash Withdrawal</div>
+        </a>
+        <a th:href="@{/fastcash}"         class="menu-item">
+            <span class="menu-icon">⚡</span>
+            <div class="menu-label">Fast Cash</div>
+        </a>
+        <a th:href="@{/transfer}"         class="menu-item">
+            <span class="menu-icon">🔄</span>
+            <div class="menu-label">Transfer Money</div>
+        </a>
+        <a th:href="@{/mini-statement}"   class="menu-item">
+            <span class="menu-icon">📋</span>
+            <div class="menu-label">Mini Statement</div>
+        </a>
+        <a th:href="@{/transactions}"     class="menu-item">
+            <span class="menu-icon">📊</span>
+            <div class="menu-label">All Transactions</div>
+        </a>
+        <a th:href="@{/change-pin}"       class="menu-item">
+            <span class="menu-icon">🔑</span>
+            <div class="menu-label">Change PIN</div>
+        </a>
+        <a th:href="@{/balance}"          class="menu-item">
+            <span class="menu-icon">💳</span>
+            <div class="menu-label">Balance Enquiry</div>
+        </a>
+        <a th:href="@{/profile}"          class="menu-item">
+            <span class="menu-icon">👤</span>
+            <div class="menu-label">My Profile</div>
+        </a>
+    </div>
+</div>
+</body>
+</html>
