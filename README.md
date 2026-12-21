@@ -24,7 +24,7 @@ A full-stack banking web application built with **Java**, **Spring Boot**, **Spr
 ### Installation & Setup
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/nihal1608/bank-management-system
    cd bank-management-system/bank-web
    ```
 
