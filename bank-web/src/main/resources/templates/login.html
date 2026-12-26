@@ -19,6 +19,7 @@
         <div th:if="${param.logout}" class="alert alert-info">You have been logged out.</div>
 
         <form method="post" th:action="@{/login}">
+
             <div class="form-group">
                 <label class="form-label">Card Number</label>
                 <input type="text" name="cardNumber" class="form-control"
@@ -33,6 +34,13 @@
                 Sign In
             </button>
         </form>
+
+        <p style="text-align:center; margin-top:16px;">
+            <a th:href="@{/admin/login}"
+               style="color:#2196f3; text-decoration:none; font-size:14px;">
+                Admin login
+            </a>
+        </p>
 
         <div style="text-align:center; margin-top:1.5rem; font-size:0.9rem; color:var(--muted);">
             Don't have an account?

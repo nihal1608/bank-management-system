@@ -3,7 +3,10 @@ package bank.management.service;
 import bank.management.model.*;
 import bank.management.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -44,6 +47,7 @@ public class BankService {
     // ── DEPOSIT ───────────────────────────────────────────────────────────────
 
     public void deposit(String pin, int amount) {
+        requirePositive(amount);
         Transaction t = new Transaction();
         t.setPin(pin);
         t.setDate(currentDate());
@@ -55,6 +59,7 @@ public class BankService {
     // ── WITHDRAW ──────────────────────────────────────────────────────────────
 
     public boolean withdraw(String pin, int amount) {
+        requirePositive(amount);
         if (getBalance(pin) < amount) return false;
         Transaction t = new Transaction();
         t.setPin(pin);
@@ -77,6 +82,7 @@ public class BankService {
 
     // ── PIN CHANGE ────────────────────────────────────────────────────────────
 
+    @Transactional
     public void changePin(String oldPin, String newPin) {
         // Update login table
         userRepository.findByPin(oldPin).ifPresent(u -> {
@@ -91,11 +97,11 @@ public class BankService {
         });
         // Update signupthree
         signupThreeRepository.findAll().stream()
-            .filter(s -> oldPin.equals(s.getPin()))
-            .forEach(s -> {
-                s.setPin(newPin);
-                signupThreeRepository.save(s);
-            });
+                .filter(s -> oldPin.equals(s.getPin()))
+                .forEach(s -> {
+                    s.setPin(newPin);
+                    signupThreeRepository.save(s);
+                });
     }
 
     // ── SIGNUP ────────────────────────────────────────────────────────────────
@@ -153,7 +159,9 @@ public class BankService {
 
     // ── TRANSFER ──────────────────────────────────────────────────────────────
 
+    @Transactional
     public String transferMoney(String senderPin, String receiverCard, int amount) {
+        requirePositive(amount);
         // Check sender balance
         if (getBalance(senderPin) < amount) return "INSUFFICIENT_BALANCE";
 
@@ -198,16 +206,16 @@ public class BankService {
 
     public int getTotalDeposits() {
         return transactionRepository.findAll().stream()
-            .filter(t -> "Deposit".equalsIgnoreCase(t.getType()) || "Transfer In".equalsIgnoreCase(t.getType()))
-            .mapToInt(t -> Integer.parseInt(t.getAmount()))
-            .sum();
+                .filter(t -> "Deposit".equalsIgnoreCase(t.getType()) || "Transfer In".equalsIgnoreCase(t.getType()))
+                .mapToInt(t -> Integer.parseInt(t.getAmount()))
+                .sum();
     }
 
     public int getTotalWithdrawals() {
         return transactionRepository.findAll().stream()
-            .filter(t -> "Withdrawl".equalsIgnoreCase(t.getType()) || "Transfer Out".equalsIgnoreCase(t.getType()))
-            .mapToInt(t -> Integer.parseInt(t.getAmount()))
-            .sum();
+                .filter(t -> "Withdrawl".equalsIgnoreCase(t.getType()) || "Transfer Out".equalsIgnoreCase(t.getType()))
+                .mapToInt(t -> Integer.parseInt(t.getAmount()))
+                .sum();
     }
 
     public long getTotalUsers() {
@@ -219,6 +227,12 @@ public class BankService {
     }
 
     // ── HELPER ────────────────────────────────────────────────────────────────
+
+    private void requirePositive(int amount) {
+        if (amount <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Amount must be more than zero");
+        }
+    }
 
     private String currentDate() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));

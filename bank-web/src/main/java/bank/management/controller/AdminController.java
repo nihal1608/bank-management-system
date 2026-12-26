@@ -1,6 +1,9 @@
 package bank.management.controller;
 
 import bank.management.service.BankService;
+import bank.management.SessionLogin;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,8 +33,11 @@ public class AdminController {
     @PostMapping("/login")
     public String adminLoginSubmit(@RequestParam String pin,
                                    HttpSession session,
+                                   HttpServletRequest request,
+                                   HttpServletResponse response,
                                    Model model) {
         if (pin.equals(adminPin)) {
+            SessionLogin.signIn("admin", "ADMIN", request, response);
             session.setAttribute("isAdmin", true);
             return "redirect:/admin";
         }
@@ -41,7 +47,7 @@ public class AdminController {
 
     @GetMapping("/logout")
     public String adminLogout(HttpSession session) {
-        session.removeAttribute("isAdmin");
+        session.invalidate();
         return "redirect:/admin/login";
     }
 
